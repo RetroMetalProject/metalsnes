@@ -11,7 +11,7 @@ need their chip's program, which is not included: see the guide. Up to four pads
 the Super Scope; nor the Super Game Boy, the Satellaview, the Sufami Turbo and MSU-1.
 Its [guide](https://retrometalproject.github.io/metalsnes/) is in English and Spanish.
 
-This is the source of MetalSnes 0.5.0 beta (build `9949769c`, shown in its ABOUT).
+This is the source of MetalSnes 0.5.0.1 beta (build `3c67d027`, shown in its ABOUT).
 
 **MetalSnes is not the official arqSNES.** It uses the core of [arqSNES](https://github.com/Arqulation/arqSNES), adapted to the Raspberry
 Pi without Linux, in a program of its own. arqSNES's author gives it no support: please report its problems here, not there.
@@ -46,7 +46,7 @@ for the Raspberry Pi 4 Model B and 400 and `kernel_2712.img` for the Raspberry P
 Pi 4's start code (Circle's `boot/armstub`). `release.py` packs them into `out/release/`, one zip for every model as
 the catalog offers it (MetalSnes's folder on a RETROMETAL card, `APPS/snes/`), with `SHA256SUMS`.
 
-**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0-beta`), in these steps and publishes the
+**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0.1-beta`), in these steps and publishes the
 zip. Built with the same toolchain, in any folder without spaces in its path, the kernels are byte-identical to the
 release's.
 

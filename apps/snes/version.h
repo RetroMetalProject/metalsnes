@@ -9,6 +9,6 @@
 
 #define SNES_NAME	"MetalSnes"
 #define SNES_NAME_UPPER	"METALSNES"
-#define SNES_VERSION	"0.5.0 beta"
+#define SNES_VERSION	"0.5.0.1 beta"
 
 #endif

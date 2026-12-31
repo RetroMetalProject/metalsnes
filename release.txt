@@ -5,15 +5,15 @@
 # version: the catalog's; build: its ID, as ABOUT shows it; tag: the release's, which the workflow checks
 # channel: the catalog's (the third number even, stable; odd, test)
 id snes
-version 0.5.0-beta
-build 9949769c
-tag v0.5.0-beta
+version 0.5.0.1-beta
+build 3c67d027
+tag v0.5.0.1-beta
 channel stable
 licence GPL-3.0-or-later
 source https://github.com/RetroMetalProject/metalsnes
 firmware 0641c5bf25d185d5bf25d8dcafd1da6dc8fdbf68
 
-zip snes-0.5.0-beta.zip pi3,pi4,pi5
+zip snes-0.5.0.1-beta.zip pi3,pi4,pi5
 keep cmdline.txt
 keep video.txt
 file APPS/snes/COPYING card/COPYING 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
@@ -31,8 +31,8 @@ file APPS/snes/bcm2712-rpi-cm5l-cm5io.dtb firmware/bcm2712-rpi-cm5l-cm5io.dtb 51
 file APPS/snes/bcm2712d0-rpi-5-b.dtb firmware/bcm2712d0-rpi-5-b.dtb 9003c3b6243a0fa0b19b30ac6cae7e9f5fe8dc93d9342064a2623f4916040abd
 file APPS/snes/cmdline.txt card/cmdline.txt c9c400dd4fe5fd31a4422d8afb1a2a197a644c97abb4716378a8713ed05250a9
 file APPS/snes/info.txt card/info.txt 62996667bb19cce19633eee32f9574f0af7b1f64630cdecdd8f96b35f8e0b0a4
-file APPS/snes/kernel8-rpi4.img out/kernel8-rpi4.img 05ec36887a8e243b3e228506ded91c99fe6f491857c6df80c6618ae475133825
-file APPS/snes/kernel8.img out/kernel8.img 8eb4906a40f3263b604f20221cf9bdcb4bae01940d8b226706c1596b4660394b
-file APPS/snes/kernel_2712.img out/kernel_2712.img e339240f89622a1a6f0a29ce96a0ef588053c5e5f5819b7a1c0eb73297f54234
+file APPS/snes/kernel8-rpi4.img out/kernel8-rpi4.img 4aec2cacae19490c08815236029afc627250b3cd7b93ae89e3148f714277b632
+file APPS/snes/kernel8.img out/kernel8.img 8f4d35e33242f6cf06044ac6f0b85bb11f0b18d23f8a01a7365f82aa546e2d12
+file APPS/snes/kernel_2712.img out/kernel_2712.img 300efd036738e8248b5b1a3d303c40cbc20646ad08bdef0e81906b667dd0ff63
 file APPS/snes/overlays/bcm2712d0.dtbo firmware/overlays/bcm2712d0.dtbo b73210c9256ff4b4963365f9acc49c0f7449f17eeddf21355e23dd011da899ec
 file APPS/snes/video.txt card/video.txt 2365705958bf519ab51fafd8ebee337e9c75eb09e10bbc7daae6d4f63f9a90cc

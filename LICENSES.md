@@ -1,6 +1,6 @@
 # Licences
 
-MetalSnes 0.5.0 beta, build 9949769c. Everything here not listed below is MetalSnes's own: **GPL-3.0-or-later**,
+MetalSnes 0.5.0.1 beta, build 3c67d027. Everything here not listed below is MetalSnes's own: **GPL-3.0-or-later**,
 Copyright (c) 2026 David Crespo Tascón (`COPYING`).
 
 | Path | Licence | Notes |
