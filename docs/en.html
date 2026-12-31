@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Copyright (c) 2026 David Crespo Tascón
+     MetalSnes's guide, English. MetalSnes only: the card, the launcher and the sections every app shares are in the
+     RetroMetal guide (RaspMetal's guides/retrometal/, on the launcher repository's Pages), linked from here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetalSnes guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">METALSNES</a>
+  <span class="lang"><a class="on" href="en.html">English</a> <a href="es.html">Español</a></span>
+  <span class="stripes" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+<h1 class="title">METALSNES</h1>
+<p class="lead">The Super Nintendo and Super Famicom for the Raspberry Pi · version 0.5.0 beta</p>
+
+<nav class="toc">
+<ol>
+  <li><a href="#start">Quick start</a></li>
+  <li><a href="#need">What MetalSnes needs</a></li>
+  <li><a href="#outer">The outer screen</a></li>
+  <li><a href="#play">GAMES: play a game</a></li>
+  <li><a href="#chips">Games whose chip needs a file</a></li>
+  <li><a href="#saving">Saving: the game's own and states</a></li>
+  <li><a href="#controls">Controls</a></li>
+  <li><a href="#menu">The menu during a game</a></li>
+  <li><a href="#settings">SETTINGS and ABOUT</a></li>
+  <li><a href="#trouble">Troubleshooting</a></li>
+  <li><a href="#credits">Credits and licences</a></li>
+</ol>
+</nav>
+
+<h2 id="start"><span class="n">1.</span> Quick start</h2>
+<p>MetalSnes is the Super Nintendo, Nintendo's console of 1990, and the Japanese Super Famicom, on the Raspberry Pi, through arqSNES. It is
+one of the apps of RetroMetal, a card for the Raspberry Pi that starts into a menu, the launcher. The
+<a href="https://retrometalproject.github.io/launcher/en.html">RetroMetal guide</a> explains the card and the launcher; in short:</p>
+<ol class="steps">
+  <li>Make a RetroMetal card: download the starter card and unzip it onto a FAT32 micro SD card
+  (<a href="https://retrometalproject.github.io/launcher/en.html#card">RetroMetal guide, 3</a>).</li>
+  <li>Start the Pi with it, with the network on: a cable, or Wi-Fi joined in NETWORK
+  (<a href="https://retrometalproject.github.io/launcher/en.html#network">5</a>).</li>
+  <li>In CATALOG, put the cursor on MetalSnes and press <kbd>ENTER</kbd> twice
+  (<a href="https://retrometalproject.github.io/launcher/en.html#catalog">6</a>).</li>
+  <li>In APPS, start MetalSnes (<a href="https://retrometalproject.github.io/launcher/en.html#apps">7</a>).</li>
+  <li>Copy your games onto the card and start one from GAMES (section 4).</li>
+</ol>
+<p>The games you bring yourself. Almost all need nothing else: section 5 has the few exceptions.</p>
+<p>MetalSnes's FILES, INPUT and NETWORK sections, and the first video rows of its SETTINGS, are the launcher's: the RetroMetal
+guide explains them.</p>
+
+<h2 id="need"><span class="n">2.</span> What MetalSnes needs</h2>
+<ul>
+  <li>A <b>Raspberry Pi 3 Model B or B+</b>, a <b>Raspberry Pi 4 Model B</b>, a <b>Raspberry Pi 400</b> or a
+  <b>Raspberry Pi 5</b>, with what the <a href="https://retrometalproject.github.io/launcher/en.html#need">RetroMetal guide</a> lists: a card, a display,
+  the network.</li>
+  <li>A <b>USB pad</b> or a <b>USB keyboard</b>; a pad for each player, up to four.</li>
+  <li><b>Your games</b>: <code>.sfc</code>, <code>.smc</code>, <code>.swc</code> or <code>.fig</code> files, not zipped.</li>
+</ul>
+
+<h2 id="outer"><span class="n">3.</span> The outer screen</h2>
+<p>This is MetalSnes's own screen, shown while no game is running. It has six sections across the top:</p>
+<ul>
+  <li><b>GAMES</b>: your games (section 4);</li>
+  <li><b>FILES</b>, <b>INPUT</b>, <b>NETWORK</b>: as in the launcher (RetroMetal guide,
+  <a href="https://retrometalproject.github.io/launcher/en.html#files">8</a>,
+  <a href="https://retrometalproject.github.io/launcher/en.html#input">9</a> and
+  <a href="https://retrometalproject.github.io/launcher/en.html#network">5</a>);</li>
+  <li><b>SETTINGS</b>: the picture and the sound (section 9);</li>
+  <li><b>ABOUT</b>: the version, the credits and the technical details.</li>
+</ul>
+<table class="keys">
+  <tr><th>Keyboard</th><th>Pad</th><th></th></tr>
+  <tr><td><kbd>CTRL</kbd>+<kbd>←</kbd> <kbd>→</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd> <kbd>Tab</kbd></td><td>LB, RB</td><td>the previous or next section</td></tr>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>d-pad up, down</td><td>move</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd>, <kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>d-pad left, right</td><td>in a list, a page; on a row shown &lt; value &gt;, change it</td></tr>
+  <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td></td><td>the first, the last</td></tr>
+  <tr><td><kbd>ENTER</kbd></td><td>A, Start</td><td>open a folder, or start a game</td></tr>
+  <tr><td><kbd>ESC</kbd>, <kbd>Backspace</kbd></td><td>B</td><td>up a folder</td></tr>
+</table>
+<p>The line at the foot of the screen shows the keys each section uses. Where there is no folder to go up to,
+<kbd>ESC</kbd> asks "ESC again: exit to the launcher".</p>
+
+<h2 id="play"><span class="n">4.</span> GAMES: play a game</h2>
+<p>Put your games in the <code>SNES</code> folder at the card's top level, where GAMES opens: from a computer, or through the
+file server (<a href="https://retrometalproject.github.io/launcher/en.html#network">RetroMetal guide, 5.2</a>). Folders inside it work too. Put the cursor on a game and press
+<kbd>ENTER</kbd>.</p>
+<figure><img src="images/games.png" alt="GAMES" width="1280" height="720">
+<figcaption>GAMES: the games in a folder.</figcaption></figure>
+<ul>
+  <li><b>The console is chosen for you</b>, by what the cartridge says: NTSC (America and Japan, 60 Hz) or PAL (Europe, 50 Hz). GAMES shows
+  each game's country.</li>
+  <li><b>The cartridges' own chips</b> are there: the Super FX of Star Fox, the SA-1 of Super Mario RPG, the DSP-1 of Super Mario Kart and the rest.
+  A few rare ones need a file (section 5).</li>
+  <li><b>What it doesn't have yet</b>: the SNES mouse and the light guns (the Super Scope and the Justifier).</li>
+  <li><b>What it doesn't run</b>: Game Boy games in the Super Game Boy, the Satellaview's, the Sufami Turbo's, and hacks with MSU-1 sound.</li>
+</ul>
+<figure><img src="images/game.png" alt="A game running" width="1280" height="720">
+<figcaption>A game started from GAMES: Uwol, Quest for Money.</figcaption></figure>
+<p>To leave a game: <kbd>F12</kbd> or <kbd>ESC</kbd> (a pad's Home) for the menu, then EXIT TO MENU (section 8).</p>
+
+<h2 id="chips"><span class="n">5.</span> Games whose chip needs a file</h2>
+<p>Some cartridges had a chip with a program inside. MetalSnes has its own version of the usual ones, the DSP-1 and the DSP-2, so those games just
+run. Five rare chips need their program, which is not included. Without it the game doesn't start, and MetalSnes says which file
+it needs: "Its cartridge's chip needs dsp4.rom in SNES/BIOS".</p>
+<p>Make a folder <code>BIOS</code> inside <code>SNES</code> and copy the file into it, with this name:</p>
+<table class="keys">
+  <tr><th>File</th><th>Bytes</th><th>Games</th></tr>
+  <tr><td><code>dsp3.rom</code></td><td>8,192</td><td>SD Gundam GX</td></tr>
+  <tr><td><code>dsp4.rom</code></td><td>8,192</td><td>Top Gear 3000 (Planet's Champ TG 3000)</td></tr>
+  <tr><td><code>st010.rom</code></td><td>53,248</td><td>F1 ROC II (Exhaust Heat II)</td></tr>
+  <tr><td><code>st011.rom</code></td><td>53,248</td><td>Hayazashi Nidan Morita Shougi</td></tr>
+  <tr><td><code>st018.rom</code></td><td>163,840</td><td>Hayazashi Nidan Morita Shougi 2</td></tr>
+</table>
+
+<h2 id="saving"><span class="n">6.</span> Saving: the game's own and states</h2>
+<h3>6.1 The game's own saves</h3>
+<p>Some cartridges keep your progress. MetalSnes keeps it in a file beside the game: <code>name.sav</code>.</p>
+<ul>
+  <li><b>Open the menu before you switch the Pi off</b> (<kbd>F12</kbd>, or a pad's Home): that writes the save to the card.
+  It is also written every minute, and when you leave the game.</li>
+</ul>
+<h3>6.2 States</h3>
+<p>A state is the whole console, saved at any moment of the game. There are 35 slots, 1 to 9 and A to Z: on SAVE STATE in
+the menu, <kbd>←</kbd> <kbd>→</kbd> choose the slot and <kbd>ENTER</kbd> saves. The row says SAVED when the slot holds one.
+LOAD STATE, in the same slot, brings it back. GAMES shows how many states a game has.</p>
+<p>A state is a file beside the game: <code>name.st1</code>, <code>name.st2</code> and so on. A new version of MetalSnes may
+not load the states of an older one: for what you want to keep, use the game's own save.</p>
+
+<h2 id="controls"><span class="n">7.</span> Controls</h2>
+<h3>7.1 Keyboard and pad</h3>
+<p>The keyboard is player 1's, together with the first pad. The pad's four buttons are where the Super Nintendo had them, whatever letters
+yours has.</p>
+<table class="keys">
+  <tr><th>Super Nintendo</th><th>Keyboard</th><th>Pad</th></tr>
+  <tr><td>D-pad</td><td>the arrows</td><td>d-pad or left stick</td></tr>
+  <tr><td>B, A</td><td><kbd>X</kbd> <kbd>C</kbd></td><td>bottom, right (an Xbox pad's A, B)</td></tr>
+  <tr><td>Y, X</td><td><kbd>Z</kbd> <kbd>S</kbd></td><td>left, top (an Xbox pad's X, Y)</td></tr>
+  <tr><td>L, R</td><td><kbd>A</kbd> <kbd>D</kbd></td><td>LB, RB</td></tr>
+  <tr><td>SELECT</td><td><kbd>Tab</kbd></td><td>Select</td></tr>
+  <tr><td>START</td><td><kbd>ENTER</kbd></td><td>Start</td></tr>
+  <tr><td>MetalSnes's menu (section 8)</td><td><kbd>F12</kbd>, <kbd>ESC</kbd></td><td>Home</td></tr>
+  <tr><td>Back to the launcher</td><td><kbd>ESC</kbd> held 2 seconds</td><td>Select + Start, held</td></tr>
+  <tr><td>The OSD, on or off (section 8)</td><td><kbd>F11</kbd></td><td></td></tr>
+</table>
+<h3>7.2 Players, and the multitap</h3>
+<p>INPUT shows which pad is which player, and changes it (<a href="https://retrometalproject.github.io/launcher/en.html#input">RetroMetal guide, 9</a>). Any pad's buttons can be
+changed there too (<a href="https://retrometalproject.github.io/launcher/en.html#input">9.1</a>).</p>
+<p><b>For three or four players</b>, in a game that allows them (such as Super Bomberman): MULTITAP, in the menu or in INPUT, to YES, and start the
+game again. It is kept for each game. Leave it at NO in the others: some don't work with it.</p>
+
+<h2 id="menu"><span class="n">8.</span> The menu during a game</h2>
+<p><kbd>F12</kbd> or <kbd>ESC</kbd> (a pad's Home) opens MetalSnes's menu over the paused game; again, or CONTINUE, closes
+it. <kbd>↑</kbd> <kbd>↓</kbd> choose a row, <kbd>←</kbd> <kbd>→</kbd> change it, <kbd>ENTER</kbd> does it.</p>
+<figure><img src="images/menu.png" alt="The menu during a game" width="1280" height="720">
+<figcaption>The menu over a game.</figcaption></figure>
+<table class="keys">
+  <tr><th>Row</th><th></th></tr>
+  <tr><td>CONTINUE</td><td>back to the game</td></tr>
+  <tr><td>SAVE STATE, LOAD STATE</td><td>states, by slot (6.2)</td></tr>
+  <tr><td>TIMING</td><td>MACHINE (the default): the console's true speed and sound; where the display runs at another rate, the
+  movement may judder. VIDEO: smooth movement, at the display's speed: a 50 Hz game runs faster on a 60 Hz display, and its
+  sound higher.</td></tr>
+  <tr><td>VIDEO MODE</td><td>the video mode, as in SETTINGS
+  (<a href="https://retrometalproject.github.io/launcher/en.html#settings">RetroMetal guide, 10.1</a>)</td></tr>
+  <tr><td>OSD</td><td>figures at the top right, on or off: the speed, the load, the Pi's temperature</td></tr>
+  <tr><td>MULTITAP</td><td>NO or YES, for this game: three and four players (7.2)</td></tr>
+  <tr><td>RESET</td><td>the console's reset button: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
+  <tr><td>CONTROLS</td><td>the keys and the pads on the screen, in three pages (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
+  <tr><td>EXIT TO MENU</td><td>back to the outer screen: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
+  <tr><td>EXIT TO LAUNCHER</td><td>back to the launcher: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
+</table>
+
+<h2 id="settings"><span class="n">9.</span> SETTINGS and ABOUT</h2>
+<p>MetalSnes's SETTINGS has the launcher's video rows, VIDEO OUTPUT and VIDEO MODE
+(<a href="https://retrometalproject.github.io/launcher/en.html#settings">RetroMetal guide, 10</a>), and these of its own:</p>
+<table class="keys">
+  <tr><th>Row</th><th></th></tr>
+  <tr><td>TIMING</td><td>as in the menu (section 8)</td></tr>
+  <tr><td>AUDIO OUTPUT</td><td>on HDMI, the sound by HDMI or by the 3.5 mm JACK (a Pi 3 or a Pi 4 Model B). A display
+  without sound, such as a DVI monitor, gets it on the jack. On composite the sound is always the jack's.</td></tr>
+  <tr><td>AUDIO GAIN</td><td>the volume: 1X, 2X, 4X or 8X, kept for HDMI and for the jack apart. Above the default,
+  "warning: audio may clip": the loudest sounds may distort.</td></tr>
+  <tr><td>AUDIO CHANNELS</td><td>STEREO, or MONO: both sides mixed, for a TV with one speaker</td></tr>
+  <tr><td>LINK</td><td>for development; off on your card</td></tr>
+  <tr><td>RESTART</td><td>restarts the Pi, back into MetalSnes: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
+  <tr><td>EXIT</td><td>back to the launcher: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
+  <tr><td>HIDDEN</td><td>the names kept out of the lists: the Pi's own files, and those listed in an
+  <code>ignore.txt</code> at the card's top level (a name, or a path with <code>/</code>, one a line; <code>*</code>
+  stands for any characters)</td></tr>
+</table>
+<p><kbd>←</kbd> <kbd>→</kbd> change a row shown as &lt; value &gt;.</p>
+
+<h3>9.1 The picture</h3>
+<p>On HDMI there is nothing to choose: the picture fills the height of the screen, in 4:3 as on a TV.</p>
+<p>On composite, VIDEO MODE has two kinds of picture for each standard. <b>Progressive</b> is steady, and the best for almost every game.
+<b>Interlaced</b> (480i, 576i) has twice the lines, for the very few games that draw them, such as RPM Racing; the others flicker slightly in it.</p>
+
+<h3>9.2 ABOUT</h3>
+<p>ABOUT shows MetalSnes's version and build, its licence and its credits. <kbd>ENTER</kbd> shows the technical page, and
+<kbd>ENTER</kbd> again goes back: the board, its processor, the memory, the card, the video, the sound, the network and
+the USB devices.</p>
+<figure><img src="images/about.png" alt="ABOUT" width="1280" height="720"></figure>
+<p>MetalSnes is updated from the launcher's CATALOG (<a href="https://retrometalproject.github.io/launcher/en.html#catalog">RetroMetal guide, 6</a>). Updating or deleting
+it leaves the <code>SNES</code> folder as it is: your games and saves stay.</p>
+
+<h2 id="trouble"><span class="n">10.</span> Troubleshooting</h2>
+<p>For the picture, the network and the pads, see the
+<a href="https://retrometalproject.github.io/launcher/en.html#trouble">RetroMetal guide's troubleshooting</a>.</p>
+<table class="keys">
+  <tr><th>What happens</th><th>What to do</th></tr>
+  <tr><td>"No games here."</td><td>The folder has no games: copy yours into it, unzipped, or go to another folder
+  (section 4).</td></tr>
+  <tr><td>"Its cartridge's chip needs ..."</td><td>Copy that file into <code>SNES/BIOS</code> (section 5).</td></tr>
+  <tr><td>"Not supported: ..."</td><td>The game needs something MetalSnes doesn't have (section 4).</td></tr>
+  <tr><td>The third and fourth pads do nothing</td><td>MULTITAP to YES, and start the game again (7.2).</td></tr>
+  <tr><td>A game that worked doesn't take the pads</td><td>MULTITAP to NO, and start the game again (7.2).</td></tr>
+  <tr><td>A state doesn't load</td><td>It may be from another version of MetalSnes (6.2).</td></tr>
+  <tr><td>A save is lost after switching off</td><td>Open the menu before you switch the Pi off (6.1).</td></tr>
+  <tr><td>The movement judders in a European game</td><td>It runs at 50 Hz: choose a 50 Hz VIDEO MODE, such as HDMI 720p50, or
+  TIMING VIDEO (section 8).</td></tr>
+  <tr><td>A shooting game doesn't react</td><td>It may need a light gun, which MetalSnes doesn't have yet (section 4).</td></tr>
+  <tr><td>A problem with the emulation</td><td>Tell us at
+  <a href="https://github.com/RetroMetalProject/metalsnes/issues">MetalSnes's page</a>, not arqSNES's author: this is not
+  the official arqSNES.</td></tr>
+  <tr><td>The sound is too quiet, or distorts</td><td>SETTINGS, AUDIO GAIN: higher or lower (section 9).</td></tr>
+  <tr><td>No sound from the HDMI display</td><td>On a Pi 3 or 4, SETTINGS, AUDIO OUTPUT: HDMI. A display without sound,
+  such as a DVI monitor, has it on the Pi's jack (section 9).</td></tr>
+</table>
+
+<h2 id="credits"><span class="n">11.</span> Credits and licences</h2>
+<p>MetalSnes © 2026 David Programa. It is free software under the GNU General Public License, version 3 or any later
+version; its source code is at
+<a href="https://github.com/RetroMetalProject/metalsnes">github.com/RetroMetalProject/metalsnes</a>. arqSNES,
+inside it, is under the same licence, version 2 or any later version.</p>
+<p><b>MetalSnes is not the official arqSNES.</b> It uses the core of
+<a href="https://github.com/Arqulation/arqSNES">arqSNES</a>, adapted to the Raspberry Pi without Linux; its author gives it no support.</p>
+<p>The emulation: <a href="https://github.com/Arqulation/arqSNES">arqSNES</a>, by Magnominus, the Super Nintendo emulator at its heart;
+<a href="https://github.com/ares-emulator/ares">ares</a>, by the ares team and Near, which arqSNES was ported from;
+<a href="https://mednafen.github.io">Mednafen</a>'s snes_faust, by the Mednafen Team: arqSNES's fast picture, and the DSP-1 and DSP-2 chips, taken
+from <a href="https://github.com/libretro/supafaust">supafaust</a>; <a href="https://github.com/mamedev/mame">MAME</a>, Fabio Priuli and byuu: the
+protections of the pirate cartridges, inside arqSNES.</p>
+<p>The platform: <a href="https://github.com/rsta2/circle">Circle</a>, by Rene Stange, the bare-metal C++ environment
+for the Raspberry Pi it is built on, with ChaN's FatFs, the Pi 4's start code (Raspberry Pi Ltd and Stephen Warren) and
+the Wi-Fi driver ported from Plan 9; <a href="https://github.com/smuehlst/circle-stdlib">circle-stdlib</a>, by Stephan
+Mühlstrasser, with <a href="https://github.com/smuehlst/circle-newlib">newlib for Circle</a>: the C and C++ standard
+libraries; <a href="https://github.com/rsta2/hostap">hostap</a>, Circle's fork of Jouni Malinen's hostapd /
+wpa_supplicant: Wi-Fi; <a href="https://terminus-font.sourceforge.net">Terminus</a>, by Dimitar Zhekov, as Debian's
+console-setup ships it: the fonts on screen and on the file server's page;
+<a href="https://github.com/nayuki/QR-Code-generator">QR Code generator</a>, by Project Nayuki: the file server's QR
+code; the <a href="https://github.com/raspberrypi/firmware">Raspberry Pi firmware</a> and its device trees (built from
+<a href="https://github.com/raspberrypi/linux">Raspberry Pi's Linux</a>), by Raspberry Pi Ltd, which the release's zip
+carries.</p>
+<p>The game in the pictures: Uwol, Quest for Money, © 2006-2012 The Mojon Twins; its Super Nintendo version by Alekmaul, from Shiru's, with
+music by Augusto Ruiz and KungFuFurby.</p>
+<p>Raspberry Pi is a trademark of Raspberry Pi Ltd. Super NES and Super Famicom are trademarks of Nintendo; MetalSnes is not affiliated
+with Nintendo.</p>
+
+<footer>MetalSnes 0.5.0 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/en.html">RetroMetal guide</a></footer>
+</main>
+</body>
+</html>

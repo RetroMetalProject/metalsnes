@@ -1,0 +1,4 @@
+# The launcher's text for this app
+title MetalSnes
+kind system
+text Super Nintendo / Super Famicom.

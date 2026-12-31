@@ -1,0 +1,29 @@
+MetalSnes 0.5.0 beta, build 9949769c: our changes to code that is other people's (GPLv3 section 5(a))
+
+apps/snes/third_party/arqsnes/
+  arqSNES (github.com/Arqulation/arqSNES, dc126e3), copied on 2026-12-29, changed until 2026-12-30. Each change is
+  marked RaspMetal. Left out: the renderer for graphics cards and the Super Game Boy (src/chips/sgb_none.c, ours, stands
+  in for it).
+  src/chips/gsu_jit.inc, sa1_jit.inc, sa1.c, bsx.c, src/fastppu.c, ppu.c, system.c: the big tables on the heap.
+  src/chips/sa1_jit.inc: the shared code made again for a game whose save RAM has another size.
+  src/chips/sa1.c: its ROM banks mapped again only when they change.
+  src/chips/sdd1.c, cx4.c: their inner loops in one, with the same results.
+  src/chips/necdsp.c, src/cart.c, src/snes.h: the DSP-1 and DSP-2 without their program, by supafaust's code.
+  src/fastppu.c, fastppu.h: a line says whether it is pseudo high resolution; no AVX2 copies.
+  src/smp.c, src/snes.h: which core makes the sound, by its number.
+
+apps/snes/third_party/supafaust/
+  Three files of supafaust (github.com/libretro/supafaust, 642d1d1), copied on 2026-12-29: unchanged.
+
+patches/circle/
+  Changes to Circle's files, each patch applied by build.sh to a copy of the files it names (Circle itself is left
+  as it is):
+  0001, 2026-11-23: lib/usb/usbdevicefactory.cpp, the 8BitDo Ultimate 2C's 2.4 GHz dongle.
+  0002, 2026-11-24: lib/net/udpconnection.cpp, DHCP replies taken whatever their UDP checksum.
+  0003, 2026-11-24: include/circle/usb/usbdevicefactory.h and lib/usb/usbdevicefactory.cpp, the user device factory,
+        backported from Circle's develop branch (774ef775, 65dccd9d).
+  0004, 2026-12-04: lib/usb/usbgamepadxboxone.cpp, the Xbox One and Series pads' Xbox button.
+  0005, 2026-12-20: lib/net/dnsclient.cpp, the DNS client looks for its answer every 10 ms.
+  0006, 2026-12-20: lib/net/tcpconnection.cpp, TCP's receive window 44 segments.
+  0007, 2026-12-27: lib/usb/usbgamepadxbox360.cpp, usbgamepadxboxone.cpp, usbgamepad8bitdo.cpp, usbgamepadps4.cpp and
+        usbgamepadswitchpro.cpp, a pad's rumble (the PS4's LEDs too) sent without waiting for the USB transfer.
